@@ -1,7 +1,7 @@
 # Streamlit reads this file from the installed package to find the browser files.
 [project]
 name = "streamlit-amcharts"
-version = "0.1.0"
+version = "0.1.1"
 
 [[tool.streamlit.component.components]]
 name = "chart"

@@ -83,7 +83,7 @@ The keys are sent to the browser, as on any web page with amCharts.
 ## Development
 
 ```
-pip install -e . pytest
+pip install -e . pytest trove-classifiers
 pytest
 streamlit run example/streamlit_app.py
 ```

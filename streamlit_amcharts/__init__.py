@@ -12,7 +12,7 @@ import streamlit as st
 
 from ._countries import COUNTRIES
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["amchart", "sankey", "set_license", "world_map"]
 
 
