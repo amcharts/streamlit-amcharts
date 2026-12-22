@@ -67,3 +67,18 @@ def test_sankey_takes_plain_lists(drawn):
 def test_json_text_is_read(drawn):
     am.amchart('{"type": "PieChart"}')
     assert drawn["config"] == {"type": "PieChart"}
+
+
+def test_dates_and_numpy_values_become_json(drawn):
+    import datetime as dt
+
+    import numpy as np
+
+    day = 1767225600000  # 2026-01-01 in UTC
+    aware = pd.Timestamp("2026-01-01T02:00", tz="Europe/Vilnius")
+    seen = {}
+    values = [pd.Timestamp("2026-01-01"), dt.datetime(2026, 1, 1), dt.date(2026, 1, 1), np.datetime64("2026-01-01"), np.datetime64("2026-01-01", "ns")]
+    assert am._for_json(values, seen) == [day] * 5 and seen
+    seen = {}
+    assert am._for_json([aware, np.int64(3), np.float64(1.5), np.bool_(True), np.array([1, 2]), "x", True], seen) == [day, 3, 1.5, True, [1, 2], "x", True] and not seen
+    assert am._for_json([pd.NaT, np.datetime64("NaT"), float("nan"), pd.NA, None], seen) == [None] * 5 and not seen

@@ -76,7 +76,7 @@ class Chart {
 
   show(data, look, select) {
     this.select = select;
-    const shape = JSON.stringify([data.config, look]);
+    const shape = JSON.stringify([data.config, data.utc, look]);
     const rows = JSON.stringify(data.rows ?? null);
     if (shape === this.shape && rows === this.rows) return;
     const same = shape === this.shape;
@@ -118,6 +118,8 @@ class Chart {
     }
 
     const root = (this.root = am5.Root.new(this.box));
+    // Dates without a time zone come as UTC: shown as such, they read as in the table
+    if (data.utc) root.utc = true;
     // A mistake in a config can also show only when the chart is drawn
     this.onError = (event) => { if (/\/lib\/[\w/]+\.js/.test(event.filename || "") && !this.drawn) { this.fail(event.error || event.message); this.firstFrame?.(); } };
     window.addEventListener("error", this.onError);

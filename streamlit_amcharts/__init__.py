@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import unicodedata
+from datetime import date, datetime, timezone
 from functools import lru_cache
 from typing import Any
 
@@ -12,7 +13,7 @@ import streamlit as st
 
 from ._countries import COUNTRIES
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 __all__ = ["amchart", "sankey", "set_license", "world_map"]
 
 
@@ -44,9 +45,37 @@ def set_license(*keys: str) -> None:
             _licenses.append(key)
 
 
+def _for_json(value: Any, seen: dict) -> Any:
+    """A config's values as JSON has them: dates as milliseconds, NumPy numbers as plain ones, missing values as None.
+
+    A date without a time zone is written as if it were UTC, and noted in `seen`, so that the browser shows it as it is
+    in the table, wherever it is viewed from.
+    """
+    if isinstance(value, dict):
+        return {key: _for_json(item, seen) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_for_json(item, seen) for item in value]
+    if type(value).__name__ == "datetime64":
+        value = value.astype("datetime64[ms]").item()
+    elif type(value).__module__ == "numpy" and hasattr(value, "tolist"):
+        return _for_json(value.tolist(), seen)
+    if _is_empty(value):
+        return None
+    if isinstance(value, date):
+        if not isinstance(value, datetime):
+            value = datetime(value.year, value.month, value.day)
+        if value.tzinfo is None:
+            seen["plain_dates"] = True
+            value = value.replace(tzinfo=timezone.utc)
+        return round(value.timestamp() * 1000)
+    return value
+
+
 def _draw(config: dict, height: int, key: str | None, rows: list | None = None, aspect: float | None = None, description: str | None = None) -> str | None:
+    seen: dict = {}
+    config = _for_json(config, seen)
     result = _component()(
-        data={"config": config, "rows": rows, "height": height, "aspect": aspect, "description": description, "licenses": _licenses},
+        data={"config": config, "utc": bool(seen), "rows": rows, "height": height, "aspect": aspect, "description": description, "licenses": _licenses},
         key=key,
         default={"selected": None},
         on_selected_change=lambda: None,
@@ -61,7 +90,7 @@ def amchart(config: dict | str, *, height: int = 400, description: str | None = 
     ----------
     config
         The config, as a dict or a JSON string. "$primary", "$secondary", "$background" and "$text"
-        as a color stand for the app's own colors.
+        as a color stand for the app's own colors. Dates in its data can be Python, pandas or NumPy dates.
     height
         Height in pixels.
     description

@@ -61,6 +61,8 @@ amchart({
 
 Use `"$primary"`, `"$secondary"`, `"$background"` or `"$text"` as a color to get the app's own.
 
+The data can come from a table, with its dates: `"data": df.to_dict("records")`.
+
 All three functions return what was clicked last, or `None`, and take `height` and `key`.
 
 ## Without internet access

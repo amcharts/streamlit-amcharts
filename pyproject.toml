@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "streamlit-amcharts"
-version = "0.1.1"
+version = "0.1.2"
 description = "amCharts 5 for Streamlit: world maps and Sankey diagrams from a table, and any chart from a JSON config"
 readme = "README.md"
 requires-python = ">=3.10"
