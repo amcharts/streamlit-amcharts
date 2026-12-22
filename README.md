@@ -12,6 +12,8 @@ The charts take the app's colors and font, follow its light and dark theme, and 
 pip install streamlit-amcharts
 ```
 
+[See the live example](https://amcharts.streamlit.app/)
+
 ## World map
 
 ```python

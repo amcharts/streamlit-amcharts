@@ -8,11 +8,11 @@
   "links": {
     "github": "https://github.com/amcharts/streamlit-amcharts",
     "pypi": "streamlit-amcharts",
-    "demo": null,
+    "demo": "https://amcharts.streamlit.app/",
     "docs": null
   },
   "media": {
-    "image": null
+    "image": "https://raw.githubusercontent.com/amcharts/streamlit-amcharts/main/gallery/world-map.png"
   },
   "install": {
     "pip": "pip install streamlit-amcharts"
