@@ -77,7 +77,8 @@ from streamlit_amcharts import set_license
 set_license("YOUR-KEY")
 ```
 
-The key is sent to the browser, as on any web page with amCharts.
+Maps, stock charts and Gantt charts have licenses of their own: give all your keys, `set_license("KEY-1", "KEY-2")`.
+The keys are sent to the browser, as on any web page with amCharts.
 
 ## Development
 
