@@ -189,7 +189,7 @@ class Chart {
 
   // A click goes back to Python as the id, name or category of what was clicked
   listen() {
-    const { chart } = this;
+    const utc = this.root.utc;
     const heard = (this.heard = this.heard || new WeakSet());
     const on = (sprite, id) => {
       if (!sprite || heard.has(sprite)) return;
@@ -197,15 +197,30 @@ class Chart {
       sprite.events.on("click", () => { const value = id(sprite.dataItem); if (value !== undefined && value !== null) this.select(String(value)); });
     };
     const each = (list, id) => list && list.each && list.each((sprite) => on(sprite, id));
+    // The date of a column on a date axis, written as in the table: 2026-01-31, or with its time
+    const place = (item, axis, field) => {
+      const value = item.get(field);
+      if (value == null || !item.component?.get(axis)?.isType("DateAxis")) return value;
+      const text = new Date(value).toISOString();
+      return utc ? text.replace("T00:00:00.000Z", "").replace(/(\.000)?Z$/, "") : text;
+    };
     const listenTo = (series) => {
       each(series.mapPolygons, (item) => item.get("id"));
       each(series.slices, (item) => item.get("category"));
-      each(series.columns, (item) => item.get("categoryX") ?? item.get("categoryY") ?? item.get("valueX"));
+      each(series.columns, (item) => item.get("categoryX") ?? item.get("categoryY") ?? (item.component?.get("yAxis")?.isType("DateAxis") ? place(item, "yAxis", "valueY") : place(item, "xAxis", "valueX")));
+      if (series.isType?.("WordCloud")) each(series.labels, (item) => item.get("category"));
       if (series.nodes?.dataItems) series.nodes.dataItems.forEach((item) => on(item.get("node"), () => item.get("id")));
       else each(series.nodes, (item) => item.get("category"));
     };
-    if (chart.series?.each) chart.series.each(listenTo);
-    else listenTo(chart);
+    // A chart can also be inside a container, next to a legend or a title
+    const find = (part) => {
+      if (part.series?.each) part.series.each(listenTo);
+      else {
+        listenTo(part);
+        part.children?.each?.(find);
+      }
+    };
+    find(this.chart);
   }
 
   clear() {

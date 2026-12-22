@@ -13,7 +13,7 @@ import streamlit as st
 
 from ._countries import COUNTRIES
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 __all__ = ["amchart", "sankey", "set_license", "world_map"]
 
 
@@ -100,7 +100,8 @@ def amchart(config: dict | str, *, height: int = 400, description: str | None = 
 
     Returns
     -------
-    The name of the column, slice, country or node that was clicked last, or None.
+    The name of the column, slice, country, word or node that was clicked last, or None. A column on
+    a date axis comes back as its date, such as "2026-01-31". Lines don't report clicks.
     """
     if isinstance(config, str):
         try:

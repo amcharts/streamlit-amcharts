@@ -31,7 +31,8 @@ if clicked:
 Countries can be two-letter or three-letter ISO codes, or English names. Names that are not found are listed above the map.
 `view="globe"` draws a globe to turn by dragging.
 
-Namibia's code is `NA`, which pandas reads as an empty value. Read such files with `pd.read_csv(..., keep_default_na=False)`.
+Namibia's code is `NA`, which pandas reads as an empty value. Read such files with
+`pd.read_csv(..., keep_default_na=False, na_values=[""])`.
 
 ## Sankey diagram
 
@@ -63,7 +64,8 @@ Use `"$primary"`, `"$secondary"`, `"$background"` or `"$text"` as a color to get
 
 The data can come from a table, with its dates: `"data": df.to_dict("records")`.
 
-All three functions return what was clicked last, or `None`, and take `height` and `key`.
+All three functions return what was clicked last, or `None`, and take `height` and `key`. A clicked column on a date axis
+comes back as its date, such as `"2026-01-31"`. Lines don't report clicks.
 
 ## Without internet access
 
