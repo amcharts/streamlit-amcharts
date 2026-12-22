@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "title": "amCharts",
+  "author": {
+    "github": "amcharts",
+    "displayName": "amCharts"
+  },
+  "links": {
+    "github": "https://github.com/amcharts/streamlit-amcharts",
+    "pypi": "streamlit-amcharts",
+    "demo": null,
+    "docs": null
+  },
+  "media": {
+    "image": null
+  },
+  "install": {
+    "pip": "pip install streamlit-amcharts"
+  },
+  "governance": {
+    "enabled": true,
+    "notes": null
+  },
+  "categories": ["Charts", "Maps"]
+}

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "streamlit-amcharts"
+version = "0.1.0"
+description = "amCharts 5 for Streamlit: world maps and Sankey diagrams from a table, and any chart from a JSON config"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LicenseRef-amCharts"
+license-files = ["LICENSE"]
+authors = [{ name = "amCharts", email = "contact@amcharts.com" }]
+keywords = ["streamlit", "amcharts", "charts", "maps", "sankey", "data-visualization"]
+classifiers = ["Framework :: Streamlit", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Visualization"]
+dependencies = ["streamlit>=1.51"]
+
+[project.urls]
+Homepage = "https://www.amcharts.com/"
+Source = "https://github.com/amcharts/streamlit-amcharts"
+
+[tool.setuptools]
+packages = ["streamlit_amcharts"]
+
+[tool.setuptools.package-data]
+streamlit_amcharts = ["pyproject.toml", "frontend/**/*"]
+
+[[tool.streamlit.component.components]]
+name = "chart"
+asset_dir = "frontend"
